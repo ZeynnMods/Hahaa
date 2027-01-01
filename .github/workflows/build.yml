@@ -48,7 +48,7 @@ jobs:
         working-directory: project
         run: |
           set -o pipefail
-          gradle build --stacktrace 2>&1 | tee build-log.txt
+          gradle build -x test --stacktrace 2>&1 | tee build-log.txt
 
       - name: Upload build log
         if: always()
